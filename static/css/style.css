@@ -1,0 +1,578 @@
+/* Reset Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    height: 100%;
+    width: 100%;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+/* Slideshow Container */
+.slideshow-container {
+    position: relative;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+}
+
+/* Slide */
+.slide {
+    display: none;
+    height: 100vh;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.slide img {
+    height: 100vh;
+    width: 100vw;
+    object-fit: cover;
+}
+
+/* Overlay Content */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 100vw;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 2;
+    padding: 20px;
+}
+
+.overlay .content {
+    animation: fadeText 1.5s ease-in-out;
+}
+
+.overlay h1 {
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.overlay p {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+}
+
+.highlight {
+    color: #FFD700;
+}
+
+/* Scroll Button */
+.scroll-btn {
+    padding: 10px 20px;
+    background: #FFD700;
+    color: #000;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 30px;
+    transition: background 0.3s ease, transform 0.3s ease;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+.scroll-btn:hover {
+    background: #fff;
+    color: #000;
+    transform: translateY(-5px); /* Small hover effect */
+}
+
+/* About Section */
+.about-section {
+    background-color: #f4f4f4;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.about-section h2 {
+    font-size: 2.5rem;
+    color: #222;
+    margin-bottom: 20px;
+}
+
+.about-section p {
+    font-size: 1.1rem;
+    max-width: 800px;
+    margin: 0 auto;
+    color: #444;
+    line-height: 1.6;
+}
+
+/* Animation Keyframes */
+@keyframes fadeText {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Events Section */
+.events-section {
+    background: #222;
+    color: #fff;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.events-section h2 {
+    font-size: 3rem;
+    margin-bottom: 40px;
+    animation: fadeText 1.2s ease-in-out;
+}
+
+.event-category {
+    margin-bottom: 40px;
+}
+
+.event-category h3 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    color: #FFD700;
+}
+
+/* Event List */
+.event-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.event-list li {
+    background: #333;
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    animation: fadeText 1s ease-in-out;
+    transition: transform 0.3s ease;
+}
+
+.event-list li:hover {
+    background: #FFD700;
+    color: #000;
+    transform: scale(1.05);
+}
+
+/* Event Item */
+.event-item {
+    margin-bottom: 30px;
+    background-color: #333;
+    padding: 20px;
+    border-radius: 8px;
+    color: white;
+    text-align: center;
+    transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s ease;
+}
+
+.event-item h4 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.event-item p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+/* Event Item Animation on Click */
+.event-item.clicked {
+    animation: scaleUp 1s ease-in-out;
+}
+
+@keyframes scaleUp {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Apply Button */
+.apply-btn {
+    padding: 10px 20px;
+    background-color: #FFD700;
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: background-color 0.3s, transform 0.3s;
+    display: none;
+}
+
+.apply-btn:hover {
+    background-color: #ffcc00;
+    transform: scale(1.05);
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    .overlay h1 {
+        font-size: 2.5rem;
+    }
+
+    .overlay p {
+        font-size: 1rem;
+    }
+
+    .event-item {
+        margin-bottom: 20px;
+        padding: 15px;
+    }
+
+    .event-item h4 {
+        font-size: 1.5rem;
+    }
+
+    .event-item p {
+        font-size: 1rem;
+    }
+
+    .apply-btn {
+        font-size: 1rem;
+    }
+
+    .events-section h2 {
+        font-size: 2rem;
+    }
+
+    .event-category h3 {
+        font-size: 1.5rem;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .overlay h1 {
+        font-size: 2rem;
+    }
+
+    .overlay p {
+        font-size: 0.9rem;
+    }
+
+    .apply-btn {
+        font-size: 0.9rem;
+    }
+
+    .event-category h3 {
+        font-size: 1.2rem;
+    }
+
+    .events-section h2 {
+        font-size: 1.8rem;
+    }
+
+    .event-item h4 {
+        font-size: 1.3rem;
+    }
+
+    .event-item p {
+        font-size: 1rem;
+    }
+}
+/* Events Section */
+.events-section {
+    background: #222;
+    color: #fff;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.events-section h2 {
+    font-size: 3rem;
+    margin-bottom: 40px;
+    animation: fadeText 1.2s ease-in-out;
+}
+
+/* Event List - Grid Layout */
+.event-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 columns */
+    gap: 20px;
+    justify-items: center;
+    margin-top: 30px;
+}
+
+/* Event Item */
+.event-item {
+    background-color: #333;
+    padding: 20px;
+    border-radius: 8px;
+    color: white;
+    text-align: center;
+    transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    width: 100%;
+    max-width: 300px; /* Ensure item doesn't get too wide */
+}
+
+.event-item h4 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+/* Event Item Hover Effect */
+.event-item:hover {
+    background-color: #FFD700;
+    color: black;
+    transform: scale(1.05);
+}
+
+.apply-btn {
+    padding: 10px 20px;
+    background-color: #FFD700;
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.apply-btn:hover {
+    background-color: #ffcc00;
+    transform: scale(1.05);
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    .event-list {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns on medium screens */
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .event-list {
+        grid-template-columns: 1fr; /* 1 column on small screens */
+    }
+}
+/* Countdown Timer Styles */
+.countdown-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px auto;
+    max-width: 600px;
+  }
+  
+  .countdown-item {
+    background: #1a1a2e;
+    color: #fff;
+    padding: 15px 20px;
+    border-radius: 10px;
+    text-align: center;
+    min-width: 70px;
+    flex: 1 1 100px;
+  }
+  
+  .countdown-item span {
+    font-size: 2rem;
+    font-weight: bold;
+    display: block;
+  }
+  
+  .countdown-item small {
+    font-size: 0.8rem;
+    opacity: 0.8;
+  }
+  
+  /* Mobile adjustments */
+  @media (max-width: 600px) {
+    .countdown-container {
+      flex-direction: column;
+      align-items: center;
+    }
+  
+    .countdown-item {
+      width: 100%;
+      max-width: 200px;
+    }
+  }
+  
+  .fade {
+    animation: fadeEffect 2s ease-in-out;
+}
+
+@keyframes fadeEffect {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+}
+.event-item:hover {
+    box-shadow: 0 8px 20px rgba(255, 215, 0, 0.3);
+}
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+.scroll-btn {
+    animation: pulse 2s infinite;
+}
+@media screen and (max-width: 480px) {
+    .overlay h1 {
+        font-size: 2rem;
+    }
+
+    .overlay p {
+        font-size: 0.9rem;
+    }
+
+    .event-list {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .apply-btn {
+        width: 100%;
+    }
+}
+.navbar {
+    position: sticky;
+    top: 0;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 1000;
+    padding: 1rem;
+    text-align: center;
+    animation: slideDown 0.5s ease-in-out;
+  }
+  
+  .navbar ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+  }
+  
+  .navbar a {
+    color: #f8f8f8;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+  }
+  
+  .navbar a:hover {
+    color: #ff4081;
+  }
+  /* Parallax */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: url('/static/images/bg-parallax.jpg') center/cover no-repeat fixed;
+    z-index: -1;
+    opacity: 0.2;
+  }
+  
+  /* Countdown Styling */
+  #countdown {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2rem;
+    margin: 2rem auto;
+    color: #00ffe0;
+  }    
+  .apply-button {
+    display: inline-block;
+    background-color: #ff4b2b;
+    color: white;
+    padding: 12px 25px;
+    font-size: 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.3s ease, transform 0.2s ease;
+  }
+  .apply-button:hover {
+    background-color: #ff1e00;
+    transform: scale(1.05);
+  }
+  .contact-section {
+    background-color: #f9f9f9;
+    padding: 40px 20px;
+    text-align: center;
+    color: #333;
+    border-top: 2px solid #e0e0e0;
+  }
+  
+  .contact-section .container {
+    max-width: 800px;
+    margin: auto;
+  }
+  
+  .contact-section .section-title {
+    font-size: 28px;
+    margin-bottom: 20px;
+    color: #003366;
+  }
+  
+  .contact-section a {
+    color: #0056b3;
+    text-decoration: none;
+  }
+  
+  .contact-section a:hover {
+    text-decoration: underline;
+  }
+  .contact-section a {
+    color: #0056b3;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  
+  .contact-section a:hover {
+    text-decoration: underline;
+  }
+  .disclaimer {
+    background-color: #111; /* Matches dark theme */
+    padding: 10px 0;
+    border-top: 1px solid #00ffe7;
+    border-bottom: 1px solid #00ffe7;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.disclaimer p {
+    display: inline-block;
+    padding-left: 100%;
+    animation: scrollText 40s linear infinite;
+    font-size: 15px;
+    font-weight: 500;
+    color: #00ffe7; /* Aqua blue matching your menu */
+    text-shadow: 0 0 2px #00ffe7;
+    margin: 0;
+}
+
+@keyframes scrollText {
+    0% {
+        transform: translateX(0%);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
+}   
