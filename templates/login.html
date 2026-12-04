@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - SMVEC 2K25 Fest</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #2c3e50, #3498db);
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .login-box {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 30px 40px;
+            border-radius: 16px;
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.15);
+            width: 360px;
+            text-align: center;
+            animation: fadeInUp 1s ease;
+        }
+
+        .typing-text {
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 2px solid #00c3ff;
+            animation: typing 3s steps(30, end), blink 0.75s step-end infinite;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-box input[type="email"],
+        .login-box input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            margin: 12px 0;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            background-color: #ecf0f1;
+            color: #2c3e50;
+        }
+
+        .login-box input::placeholder {
+            color: #7f8c8d;
+        }
+
+        .login-box button {
+            background: #00c3ff;
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s ease;
+            width: 100%;
+        }
+
+        .login-box button:hover {
+            background: #0097cc;
+        }
+
+        .login-box p {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .login-box a {
+            color: #00c3ff;
+            text-decoration: none;
+        }
+
+        .login-box a:hover {
+            text-decoration: underline;
+        }
+
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to   { opacity: 1; }
+        }
+
+        @media screen and (max-width: 480px) {
+            .login-box {
+                width: 90%;
+                padding: 20px;
+            }
+
+            .typing-text {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+   
+    <div class="login-box">
+        <h2 class="typing-text">Login to SMVEC 2K25 Fest</h2>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+            <div style="color: #ff6b6b; margin-bottom: 10px;">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        {% endwith %}
+        <form method="POST" action="/login">
+            <input type="email" name="email" placeholder="📧 Email" required>
+            <input type="password" name="password" placeholder="🔒 Password" required>
+            <button type="submit">Login</button>
+        </form>
+        <p><a href="/forgot-password">Forgot Password?</a></p>
+        <p>New user? <a href="/register">Register here</a></p>
+    </div>
+
+</body>
+</html>

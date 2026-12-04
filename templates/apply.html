@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Apply - SMVEC 2K25 Fest</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        .apply-container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 700px;
+            backdrop-filter: blur(10px);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        input, select {
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        label {
+            display: block;
+            margin: 5px 0;
+        }
+
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .event-grid strong {
+            font-size: 16px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .event-grid label {
+            font-size: 14px;
+            font-weight: normal;
+        }
+
+        button {
+            padding: 12px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 8px;
+            background-color: #00ffcc;
+            color: #000;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #00c3a1;
+            transform: scale(1.05);
+        }
+
+        #screenshot-preview {
+            display: none;
+            max-width: 100%;
+            margin-top: 10px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        @media (max-width: 600px) {
+            .apply-container {
+                margin: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="apply-container">
+    <h2>Apply for SMVEC 2K25 Fest</h2>
+
+    <form method="POST" enctype="multipart/form-data" onsubmit="return validateForm()">
+        <input type="text" name="name" placeholder="Your Full Name" required>
+        <input type="email" name="email" placeholder="Email Address" required>
+        <input type="text" name="phone" placeholder="Phone Number" pattern="\d{10}" title="Enter 10 digit phone number" required>
+        <input type="text" name="college" placeholder="College Name" required>
+
+        <label>Select up to 3 Events:</label>
+        <div class="event-grid">
+            <div>
+                <strong>Technical Events</strong>
+                <label><input type="checkbox" name="events" value="Code Combat"> Code Combat</label>
+                <label><input type="checkbox" name="events" value="Web Wizards"> Web Wizards</label>
+                <label><input type="checkbox" name="events" value="Debug Master"> Debug Master</label>
+                <label><input type="checkbox" name="events" value="Code Clash"> Code Clash</label>
+                <label><input type="checkbox" name="events" value="Tech Quiz"> Tech Quiz</label>
+                <label><input type="checkbox" name="events" value="AppDev Arena"> AppDev Arena</label>
+                <label><input type="checkbox" name="events" value="Hack-a-Week"> Hack-a-Week</label>
+                <label><input type="checkbox" name="events" value="Code Blitz"> Code Blitz</label>
+            </div>
+            <div>
+                <strong>Non-Technical Events</strong>
+                <label><input type="checkbox" name="events" value="Treasure Hunt"> Treasure Hunt</label>
+                <label><input type="checkbox" name="events" value="Movie Quiz"> Movie Quiz</label>
+                <label><input type="checkbox" name="events" value="Minute to Win It"> Minute to Win It</label>
+                <label><input type="checkbox" name="events" value="IPL Auction"> IPL Auction</label>
+                <label><input type="checkbox" name="events" value="Art Attack"> Art Attack</label>
+                <label><input type="checkbox" name="events" value="Photography Challenge"> Photography Challenge</label>
+                <label><input type="checkbox" name="events" value="Voice Hunt"> Voice Hunt</label>
+                <label><input type="checkbox" name="events" value="Ramp Walk"> Ramp Walk</label>
+                <label><input type="checkbox" name="events" value="Fun Fiesta Challenge"> Fun Fiesta Challenge</label>
+            </div>
+        </div>
+
+        <div style="text-align: center;">
+            <p><strong>Pay ₹400 to Register (Scan & Pay)</strong></p>
+            <img src="{{ url_for('static', filename='images/upi_qr.JPG') }}" alt="Pay via UPI" width="200"
+            style="border: 2px solid #fff; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); transition: transform 0.3s ease;"
+            onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        </div>
+
+        <label>Upload Payment Screenshot (JPG/PNG):</label>
+        <input type="file" name="payment_screenshot" accept=".jpg,.jpeg,.png" required>
+        <img id="screenshot-preview" alt="Preview will appear here">
+
+        <label>Enter UPI Transaction ID:</label>
+        <input type="text" name="upi_id" placeholder="Eg: 1234567890@upi" required>
+
+        <button type="submit">Submit Application</button>
+    </form>
+
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for message in messages %}
+        <div style="color: red;">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+    {% endwith %}
+</div>
+
+<script>
+function validateForm() {
+    const selectedEvents = document.querySelectorAll('input[name="events"]:checked');
+    const phoneInput = document.querySelector('input[name="phone"]');
+    const phone = phoneInput.value;
+    const phoneRegex = /^\d{10}$/;
+
+    if (selectedEvents.length === 0) {
+        alert("Please select at least one event.");
+        return false;
+    }
+
+    if (selectedEvents.length > 3) {
+        alert("You can select a maximum of 3 events.");
+        return false;
+    }
+
+    if (!phoneRegex.test(phone)) {
+        alert("Please enter a valid 10-digit phone number.");
+        return false;
+    }
+
+    return true;
+}
+
+document.querySelector('input[name="payment_screenshot"]').addEventListener('change', function(event) {
+    const file = event.target.files[0];
+    const preview = document.getElementById('screenshot-preview');
+
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            preview.src = e.target.result;
+            preview.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+    }
+});
+</script>
+</body>
+</html>

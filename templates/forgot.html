@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forgot Password - SMVEC 2K25 Fest</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/reset.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .forget-container {
+      width: 100%;
+      max-width: 400px;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .card {
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    .card h2 {
+      color: #2c5364;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    .card input[type="email"] {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    .card button {
+      background-color: #2c5364;
+      color: #fff;
+      border: none;
+      padding: 12px 0;
+      width: 100%;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .card button:hover {
+      background-color: #203a43;
+    }
+
+    .card a {
+      display: block;
+      margin-top: 15px;
+      font-size: 14px;
+      color: #2c5364;
+      text-decoration: none;
+    }
+
+    .card a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="forget-container">
+    <div class="card">
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div style="color: green; font-weight: bold; margin-bottom: 15px;">
+            {{ messages[0] }}
+            </div>
+        {% endif %}
+        {% endwith %}
+      <h2>📧 Forgot Password?</h2>
+      <p>Enter your registered email to receive a password reset link</p>
+
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <div style="color: green; margin-bottom: 10px;">{{ messages[0] }}</div>
+        {% endif %}
+      {% endwith %}
+
+      <form method="POST">
+        <input type="email" name="email" placeholder="Enter your registered email" required>
+        <button type="submit">Send Password Reset Link</button>
+      </form>
+
+      <a href="{{ url_for('login') }}">Back to Login</a>
+    </div>
+  </div>
+</body>
+</html>

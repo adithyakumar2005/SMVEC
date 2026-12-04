@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SMVEC 2K25 Fest</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+
+  <!-- Sticky Navbar -->
+  <nav id="navbar" class="navbar">
+    <ul>
+      <li><a href="#overley">Home</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="/apply">Register</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="disclaimer">
+      <p>🔔 <strong>Only college students currently enrolled in the institution are allowed to participate in the SMVEC 2K25 Fest. </strong> All participants must carry a valid <strong>College ID Card</strong> with the present year's enrollment to gain entry to the event for verification purposes. ❗ Entry will be strictly restricted without a valid College ID reflecting the current academic year. 🔔</p>
+  </div>
+  <!-- Slideshow Background -->
+  <div class="slideshow-container" id="slideshow-container">
+    <div class="overlay" id="overlay">
+      <div class="content">
+        <h1>Welcome to <span class="highlight">SMVEC 2K25 Fest</span></h1>
+        <p>The Grand Tech & Cultural Festival</p>
+        <a href="#about" class="scroll-btn">⬇ Scroll Down</a>
+      </div>
+    </div>
+    <div class="slide fade"><img src="{{ url_for('static', filename='images/slide1.jpg') }}" alt="Slide 1"></div>
+    <div class="slide fade"><img src="{{ url_for('static', filename='images/slide2.jpg') }}" alt="Slide 2"></div>
+    <div class="slide fade"><img src="{{ url_for('static', filename='images/slide3.jpg') }}" alt="Slide 3"></div>
+    <div class="slide fade"><img src="{{ url_for('static', filename='images/slide4.jpg') }}" alt="Slide 4"></div>
+    <div class="slide fade"><img src="{{ url_for('static', filename='images/slide5.jpg') }}" alt="Slide 5"></div>
+  </div>
+  
+  <!-- About Section -->
+  <section id="about" class="about-section fade-in-scroll">
+    <h2>About the Fest</h2>
+    <p>Get ready to witness a blend of talent, technology, and tradition at SMVEC 2K25. Exciting events, workshops, and performances await!</p>
+    <div id="countdown" class="countdown-container">
+      <div class="countdown-item"><span id="days">0</span><small>Days</small></div>
+      <div class="countdown-item"><span id="hours">0</span><small>Hours</small></div>
+      <div class="countdown-item"><span id="minutes">0</span><small>Minutes</small></div>
+      <div class="countdown-item"><span id="seconds">0</span><small>Seconds</small></div>
+    </div>
+  </section>
+    <!-- Events Section -->
+  <section class="events-section fade-in-scroll" id="events">
+    <h2>🎉 Our Events</h2>
+    <div class="event-category">
+      <h3>🛠️ Technical Events</h3>
+        <div class="event-list">
+            <div class="event-item">
+            <h4>Code Combat</h4>
+            <p>A coding competition where participants battle against each other to solve coding challenges in real-time.</p>
+            </div>
+            <div class="event-item">
+            <h4>Web Wizards</h4>
+            <p>A contest to design the most innovative and user-friendly web application in a limited time.</p>
+            </div>
+            <div class="event-item">
+            <h4>Debug Master</h4>
+            <p>Test your debugging skills in this event, where you'll be solving bugs in code and optimizing it for efficiency.</p>
+            </div>
+            <div class="event-item">
+                <h4>Code Clash</h4>
+                <p>Compete with the best in competitive coding challenges that test your speed, logic, and problem-solving skills.</p>
+            </div>
+            
+            <div class="event-item">
+                <h4>Tech Quiz</h4>
+                <p>Show off your tech knowledge in this quiz covering programming, emerging technologies, and computer fundamentals.</p>
+            </div>
+            
+            <div class="event-item">
+                <h4>Web Wizards</h4>
+                <p>Create stunning web pages in a race against time using HTML, CSS, and JavaScript with creative themes.</p>
+            </div>
+            
+            <div class="event-item">
+                <h4>AppDev Arena</h4>
+                <p>Design and pitch an innovative mobile or web app that solves real-world problems. Bonus points for creativity!</p>
+            </div>
+            
+            <div class="event-item">
+                <h4>Hack-a-Week</h4>
+                <p>Join a short hackathon to brainstorm, build, and present a mini-project with your team in 24 hours.</p>
+            </div>  
+            <div class="event-item">
+                <h4>Code Blitz</h4>
+                <p>A fast-paced coding challenge where participants solve multiple problem statements under time pressure using their preferred language.</p>
+            </div>        
+        </div>
+    </div>
+    <div class="event-category">
+        <h3>🎉 Non-Technical Events</h3>
+        <div class="event-list">
+            <div class="event-item">
+                <h4>Treasure Hunt</h4>
+                <p>A thrilling on-campus hunt with clues and tasks that'll lead you closer to victory — and treasure!</p>
+            </div>
+            <div class="event-item">
+                <h4>Movie Quiz</h4>
+                <p>Guess the movies, actors, and famous dialogues in this fun-filled cinematic challenge.</p>
+            </div>
+            <div class="event-item">
+                <h4>Minute to Win It</h4>
+                <p>Perform hilarious and exciting one-minute tasks that test your reflexes and coordination.</p>
+            </div>
+            <div class="event-item">
+                <h4>IPL Auction</h4>
+                <p>Form teams, bid for players with a budget, and build your dream IPL team in this strategic fun event.</p>
+            </div>
+            <div class="event-item">
+                <h4>Art Attack</h4>
+                <p>Unleash your creativity through poster painting, doodling, or digital art. Theme revealed on the spot!</p>
+            </div>
+            <div class="event-item">
+                <h4>Photography Challenge</h4>
+                <p>Capture the essence of the fest through your lens. A theme will be given on the spot – creativity wins!</p>
+            </div>  
+            <div class="event-item">
+                <h4>Voice Hunt</h4>
+                <p>A singing competition for those who can hit the right notes and charm the crowd. Solo or duet performances allowed.</p>
+            </div>  
+            <div class="event-item">
+                <h4>Ramp Walk</h4>
+                <p>Showcase your style and confidence on the ramp. Theme-based dressing and group coordination add to the fun!</p>
+            </div>
+            <div class="event-item">
+                <h4>Fun Fiesta Challenge</h4>
+                <p>Unleash your playful side with back-to-back entertaining games that test your reflexes, coordination, and teamwork. No tech—just pure fun and laughter guaranteed!</p>
+            </div>
+        </div>
+    </div>
+    <div style="text-align: center; margin-top: 30px;">
+          <a href="/apply" class="apply-button">Apply Now</a>
+    </div>
+  
+  </section>
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <h1 class="section-title">📞 Contact Us</h1>
+      <p><strong>Sri Manakula Vinayagar Engineering College</strong>, Madagadipet,<br>
+      Mannadipet Commune,<br>
+      Puducherry – 605 107</p>
+      <p>📞 <a href="tel:+914132641151">(0413) 2641151</a> / 
+         <a href="tel:+914132640823">2640823</a> / 
+         <a href="tel:+914132642000">2642000</a></p>
+      <p>📧 <a href="mailto:smvec@smvec.ac.in">smvec@smvec.ac.in</a></p>
+      <p>🌐 <a href="https://smvec.ac.in/" target="_blank">Visit Official Website</a></p>
+    </div>
+  </section>
+
+  <!-- Scripts -->
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
